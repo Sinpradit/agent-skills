@@ -314,8 +314,8 @@ Every skill follows a consistent anatomy:
 **Key design choices:**
 
 - **Process, not prose.** Skills are workflows agents follow, not reference docs they read. Each has steps, checkpoints, and exit criteria.
-- **Anti-rationalization.** Every skill includes a table of common excuses agents use to skip steps (e.g., "I'll add tests later") with documented counter-arguments.
-- **Verification is non-negotiable.** Every skill ends with evidence requirements - tests passing, build output, runtime data. "Seems right" is never sufficient.
+- **Anti-rationalization.** Lifecycle skills include a table of common excuses agents use to skip steps (e.g., "I'll add tests later") with documented counter-arguments. (The meta-skill and `idea-refine` are documented exceptions, enforced in `scripts/lib/skill-lint.js`.)
+- **Verification is non-negotiable.** Lifecycle skills end with evidence requirements - tests passing, build output, runtime data. "Seems right" is never sufficient.
 - **Progressive disclosure.** The `SKILL.md` is the entry point. Supporting references load only when needed, keeping token usage minimal.
 
 ---
@@ -351,6 +351,7 @@ agent-skills/
 │   └── using-agent-skills/            #   Meta: how to use this pack
 ├── agents/                            # 4 specialist personas
 ├── references/                        # 7 supplementary checklists
+├── evals/                             # Skill eval cases + CI framework
 ├── hooks/                             # Session lifecycle hooks
 ├── .claude/commands/                  # 8 slash commands (Claude Code)
 ├── .gemini/commands/                  # 8 slash commands (Gemini CLI)

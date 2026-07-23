@@ -1,5 +1,11 @@
 #!/bin/bash
 # session-start-test.sh - Tests for the SessionStart hook JSON payload
+#
+# Validates the payload against the real Claude Code SessionStart contract:
+# context is injected only via hookSpecificOutput.additionalContext (with
+# hookEventName "SessionStart"). Asserting on the actual injected field is what
+# keeps this test honest — a {priority,message} shape would parse fine here yet
+# never reach the session, so we check the field Claude Code truly consumes.
 
 set -euo pipefail
 
@@ -20,25 +26,26 @@ const fs = require('fs');
 const payload = JSON.parse(fs.readFileSync(process.env.PAYLOAD_PATH, 'utf8'));
 const hasJq = process.env.HAS_JQ === '1';
 
+const out = payload.hookSpecificOutput;
+if (!out || out.hookEventName !== 'SessionStart') {
+  throw new Error('payload is missing hookSpecificOutput.hookEventName "SessionStart" (context would not be injected)');
+}
+const ctx = out.additionalContext;
+if (typeof ctx !== 'string' || ctx.length === 0) {
+  throw new Error('payload is missing hookSpecificOutput.additionalContext');
+}
+
 if (hasJq) {
-  if (payload.priority !== 'IMPORTANT') {
-    throw new Error(`expected IMPORTANT priority, got ${payload.priority}`);
+  if (!ctx.includes('agent-skills loaded.')) {
+    throw new Error('additionalContext is missing startup preface');
   }
 
-  if (!payload.message.includes('agent-skills loaded.')) {
-    throw new Error('message is missing startup preface');
-  }
-
-  if (!payload.message.includes('# Using Agent Skills')) {
-    throw new Error('message is missing using-agent-skills content');
+  if (!ctx.includes('# Using Agent Skills')) {
+    throw new Error('additionalContext is missing using-agent-skills content');
   }
 } else {
-  if (payload.priority !== 'INFO') {
-    throw new Error(`expected INFO priority when jq is missing, got ${payload.priority}`);
-  }
-
-  if (!payload.message.includes('jq is required')) {
-    throw new Error('message is missing jq fallback guidance');
+  if (!ctx.includes('jq is required')) {
+    throw new Error('additionalContext is missing jq fallback guidance');
   }
 }
 

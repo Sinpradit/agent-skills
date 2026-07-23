@@ -188,6 +188,8 @@ Label every comment with its severity so the author knows what's required vs opt
 
 This prevents authors from treating all feedback as mandatory and wasting time on optional suggestions.
 
+**Operational mapping (report summaries).** The `/review`, `/ship`, and `code-reviewer` report templates group these five inline labels into three summary buckets — **Critical** (= `Critical:`), **Important** (= Required / *no-prefix*, must address before merge), and **Suggestion** (= `Nit:` / `Optional:` / `FYI`). Use the five labels when annotating individual comments; use the three buckets when summarizing findings in a report. The two are the same scheme at different granularities, not competing conventions.
+
 **Lead with what matters.** Order findings by leverage: correctness and security first, then structural regressions and missed simplifications, then everything else. Don't bury a real issue under cosmetic nits — a few high-conviction comments beat a long list. If you have one structural problem and ten nits, the structural problem *is* the review.
 
 ### Step 5: Verify the Verification

@@ -11,7 +11,7 @@ skills/       → Core skills (SKILL.md per directory)
 agents/       → Reusable agent personas (code-reviewer, test-engineer, security-auditor, web-performance-auditor)
 hooks/        → Session lifecycle hooks
 .claude/commands/ → Slash commands (/spec, /plan, /build, /test, /review, /code-simplify, /ship; plus /webperf specialist audit)
-references/   → Supplementary checklists (testing, performance, security, accessibility, observability)
+references/   → Supplementary checklists (testing, performance, security, accessibility, observability, definition-of-done, orchestration-patterns)
 evals/        → Skill eval cases + framework (see evals/README.md)
 docs/         → Setup guides for different tools
 ```
@@ -30,7 +30,7 @@ docs/         → Setup guides for different tools
 - Every skill lives in `skills/<name>/SKILL.md`
 - YAML frontmatter with `name` and `description` fields
 - Description starts with what the skill does (third person), followed by trigger conditions ("Use when...")
-- Every skill has: Overview, When to Use, Process, Common Rationalizations, Red Flags, Verification
+- Lifecycle skills follow the skill-anatomy pattern: Overview, When to Use, Process, Common Rationalizations, Red Flags, Verification (the meta-skill and `idea-refine` are documented exceptions; `scripts/lib/skill-lint.js` enforces the required sections)
 - References are in `references/`, not inside skill directories
 - Supporting files only created when content exceeds 100 lines
 
